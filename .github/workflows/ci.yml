@@ -20,6 +20,8 @@ jobs:
           mkdir -p /tmp/clojure-tools-src "$HOME/clojure-tools"
           tar xzf /tmp/clojure-tools.tar.gz -C /tmp/clojure-tools-src --strip-components=1
           cd /tmp/clojure-tools-src && ./install.sh "$HOME/clojure-tools"
+          sed -i "s|PREFIX|$HOME/clojure-tools|g" \
+            "$HOME/clojure-tools/bin/clojure" "$HOME/clojure-tools/bin/clj"
           echo "$HOME/clojure-tools/bin" >> "$GITHUB_PATH"
       - name: Testes
         run: |
