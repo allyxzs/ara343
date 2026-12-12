@@ -129,7 +129,7 @@ comutante da padrão: dimensão 1 (só múltiplos da identidade — lema de Schu
 == Tabela de caracteres de S4 (ordem 24) ==
 classe             e (1)      (0 1) (6)  (0 1)(2 3) (3) (0 1 2) (8) (0 1 2 3) (6)
 trivial              1            1            1            1            1
-sinal               1           -1            1            1           -1
+sinal                1           -1            1            1           -1
 bidimensional        2            0            2           -1            0
 padrão               3            1           -1            0           -1
 padrão ⊗ sinal       3           -1           -1            0            1
