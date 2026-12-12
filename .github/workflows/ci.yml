@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Instalar as Clojure CLI tools
+        run: |
+          curl -fsSL -o /tmp/clojure-tools.tar.gz \
+            https://download.clojure.org/install/clojure-tools-1.12.3.1577.tar.gz
+          mkdir -p /tmp/clojure-tools-src "$HOME/clojure-tools"
+          tar xzf /tmp/clojure-tools.tar.gz -C /tmp/clojure-tools-src --strip-components=1
+          cd /tmp/clojure-tools-src && ./install.sh "$HOME/clojure-tools"
+          echo "$HOME/clojure-tools/bin" >> "$GITHUB_PATH"
+      - name: Testes
+        run: |
+          chmod +x bin/ara343
+          make test
+      - name: Build (carrega todos os namespaces)
+        run: make build
+      - name: Versão e demo
+        run: |
+          ./bin/ara343 --version
+          ./bin/ara343 demo
+      - name: grafico.svg determinístico
+        run: |
+          clojure -J-Dfile.encoding=UTF-8 -M tools/gerar_svg.clj
+          git diff --exit-code assets/grafico.svg
