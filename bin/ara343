@@ -1,0 +1,14 @@
+#!/bin/sh
+# Lançador do ARA 343 — Teoria das Representações em Clojure.
+# Usa o executável apontado pela variável CLOJURE, ou "clojure" do PATH.
+# Requer JDK 17+ e as Clojure CLI tools; na primeira execução o jar do
+# Clojure é baixado do Maven Central (bootstrap único, depois offline).
+CLOJURE_BIN="${CLOJURE:-clojure}"
+if ! command -v "$CLOJURE_BIN" >/dev/null 2>&1; then
+  echo "Erro: clojure não encontrado (procurei por \"$CLOJURE_BIN\")." >&2
+  echo "Instale as Clojure CLI tools (https://clojure.org/guides/install_clojure) ou aponte a variável CLOJURE para elas." >&2
+  exit 1
+fi
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$DIR" || exit 1
+exec "$CLOJURE_BIN" -J-Dfile.encoding=UTF-8 -M -m ara343.main "$@"
