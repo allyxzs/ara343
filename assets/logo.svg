@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <rect width="360" height="360" rx="48" fill="#0d1117"/>
+  <rect x="10" y="10" width="340" height="340" rx="42" fill="none" stroke="#58a6ff" stroke-width="3"/>
+  <polygon points="180,72 84,238 276,238" fill="none" stroke="#58a6ff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M196 84 A 118 118 0 0 1 268 214" fill="none" stroke="#3fb950" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M252 252 A 118 118 0 0 1 108 252" fill="none" stroke="#3fb950" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="M92 214 A 118 118 0 0 1 164 84" fill="none" stroke="#3fb950" stroke-width="3" stroke-dasharray="7 6"/>
+  <circle cx="180" cy="72" r="17" fill="#58a6ff"/>
+  <circle cx="84" cy="238" r="17" fill="#3fb950"/>
+  <circle cx="276" cy="238" r="17" fill="#e6edf3"/>
+  <text x="180" y="79" fill="#0d1117" font-family="monospace" font-size="19" font-weight="bold" text-anchor="middle">0</text>
+  <text x="84" y="245" fill="#0d1117" font-family="monospace" font-size="19" font-weight="bold" text-anchor="middle">1</text>
+  <text x="276" y="245" fill="#0d1117" font-family="monospace" font-size="19" font-weight="bold" text-anchor="middle">2</text>
+  <text x="180" y="318" fill="#e6edf3" font-family="monospace" font-size="34" font-weight="bold" text-anchor="middle">ARA 343</text>
+</svg>
